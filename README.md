@@ -1,5 +1,7 @@
 # ⚡ E-Typer
 
+[![Download E-Typer](https://img.shields.io/badge/Download-E--Typer%20v1.0.0--ZIP-brightgreen?style=for-the-badge&logo=github)](https://github.com/ziadkarem00/e-typer/releases/download/v1.0.0/e-typer.zip)
+
 > **E-Typer** is an open-source, privacy-first browser extension that turns custom keyboard shortcuts into your preferred email address anywhere on the web.
 
 ---
