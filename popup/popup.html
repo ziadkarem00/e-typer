@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Typer Settings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header Section -->
+    <header class="header">
+      <div class="brand">
+        <div class="logo-wrapper">
+          <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>E-Typer</h1>
+          <span class="badge">Privacy First</span>
+        </div>
+      </div>
+      
+      <div class="toggle-wrapper" title="Enable or Disable auto-expansion">
+        <label class="switch">
+          <input type="checkbox" id="enabled-toggle" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+    </header>
+
+    <!-- Main Content Form -->
+    <main class="main-content">
+      <form id="settings-form" novalidate>
+        <!-- Email Input Group -->
+        <div class="field-group">
+          <label for="email-input" class="field-label">
+            <svg class="field-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6z"></path>
+              <path d="m22 6-10 7L2 6"></path>
+            </svg>
+            <span>Your Email Address</span>
+          </label>
+          <div class="input-wrapper">
+            <input 
+              type="email" 
+              id="email-input" 
+              placeholder="e.g. omar2343@gmail.com"
+              autocomplete="email"
+              required
+            >
+          </div>
+          <span class="field-error" id="email-error">Please enter a valid email address</span>
+        </div>
+
+        <!-- Trigger Input Group -->
+        <div class="field-group">
+          <label for="trigger-input" class="field-label">
+            <svg class="field-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="m13 2-2 10h8l-2 10 10-12h-8l2-8z"></path>
+            </svg>
+            <span>Your Custom Trigger Word</span>
+          </label>
+          <div class="input-wrapper">
+            <input 
+              type="text" 
+              id="trigger-input" 
+              placeholder="e.g. o@ or z@ or mymail"
+              autocomplete="off"
+              maxlength="20"
+              required
+            >
+            <span class="input-hint-badge">Shortcuts</span>
+          </div>
+          <span class="field-error" id="trigger-error">Trigger word cannot be empty or contain spaces</span>
+        </div>
+
+        <!-- Live Interactive Playground / Demo -->
+        <div class="demo-card">
+          <div class="demo-header">
+            <svg class="demo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            <span>Live Interactive Test</span>
+          </div>
+          <p class="demo-desc">Type your trigger inside the test box below to see it expand live!</p>
+          <input type="text" id="demo-input" class="demo-input-field" placeholder="Type here to test..." autocomplete="off">
+        </div>
+
+        <!-- Action Button & Status -->
+        <div class="action-section">
+          <button type="submit" id="save-btn" class="save-button">
+            <svg class="btn-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+              <polyline points="17 21 17 13 7 13 7 21"></polyline>
+              <polyline points="7 3 7 8 15 8"></polyline>
+            </svg>
+            <span class="btn-text">Save Settings</span>
+          </button>
+
+          <!-- Toast / Status Message -->
+          <div id="status-message" class="status-toast hidden" role="status" aria-live="polite">
+            <svg class="toast-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+            <span>Settings Saved Successfully!</span>
+          </div>
+        </div>
+      </form>
+    </main>
+
+    <!-- Footer Guarantee -->
+    <footer class="footer">
+      <div class="privacy-note">
+        <svg class="shield-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+        </svg>
+        <span>100% Offline • Zero Analytics • Fully Open Source</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
