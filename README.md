@@ -4,7 +4,7 @@
 
 <p align="center"><img src="docs/preview.jpg" alt="Actual E-Typer settings popup with fictional example email" width="360"></p>
 
-*Actual local popup preview with simulated extension-storage settings and a fictional email address. The footer's open-source wording is interface copy; the repository currently has no explicit license file.*
+*Actual local popup preview with simulated extension-storage settings and a fictional email address. The project license applies to first-party source code; see Licensing below.*
 
 ## How it works
 
@@ -54,4 +54,4 @@ JavaScript syntax checked. The popup expanded a fictional trigger to the sample 
 
 ## Licensing
 
-Built by [Ziad Karem](https://github.com/ziadkarem00). This public repository has no explicit project license file yet. Confirm ownership and licensing before redistribution.
+Built by [Ziad Karem](https://github.com/ziadkarem00). First-party extension source code is available under the [MIT License](LICENSE). Third-party components, fonts, icons, promotional images, screenshots, branding and other visual assets are not relicensed; their applicable rights and notices remain unchanged.
