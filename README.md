@@ -1,112 +1,57 @@
-<p align="center">
-  <img src="assets/banner.jpg" alt="E-Typer — Privacy-First Instant Email Expander" width="100%" />
-</p>
+# E-Typer
 
-<h1 align="center">⚡ E-Typer</h1>
+**An email shortcut expander for Chromium browsers.** Type a short trigger such as `z@` and replace it with your configured email address while filling supported webpage text fields.
 
-<p align="center">
-  <strong>Type <code>z@</code>. Get your full email. Everywhere on the web.</strong>
-</p>
+<p align="center"><img src="docs/preview.jpg" alt="Actual E-Typer settings popup with fictional example email" width="360"></p>
 
-<p align="center">
-  <a href="https://github.com/ziadkarem00/e-typer/releases">
-    <img src="https://img.shields.io/badge/Download-E--Typer%20v1.0.0%20ZIP-10b981?style=for-the-badge&logo=github" alt="Download E-Typer v1.0.0" />
-  </a>
-  <img src="https://img.shields.io/badge/Manifest-V3-6366f1?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Manifest V3" />
-  <img src="https://img.shields.io/badge/Privacy-100%25%20Local-a855f7?style=for-the-badge" alt="100% Local & Private" />
-  <a href="https://github.com/ziadkarem00/e-typer/blob/main/LICENSE">
-    <img src="https://img.shields.io/badge/License-MIT-ec4899?style=for-the-badge" alt="MIT License" />
-  </a>
-</p>
+*Actual local popup preview with simulated extension-storage settings and a fictional email address. The footer's open-source wording is interface copy; the repository currently has no explicit license file.*
 
-<p align="center">
-  An open-source, privacy-first Chromium extension that expands custom keyboard shortcuts into your email address in milliseconds — with zero tracking, zero servers, and universal framework support.
-</p>
+## How it works
 
----
+1. Set a distinctive trigger and your own email address in the toolbar popup.
+2. Try the trigger in the popup's interactive test field.
+3. Save settings, then type the trigger in a supported webpage text field.
 
-## ✨ How It Works
+The content script replaces text immediately before the cursor and emits input/change events to help frameworks recognize the update. The popup provides a live enable/pause switch and updates open tabs when preferences change.
 
-<p align="center">
-  <img src="assets/how-it-works.jpg" alt="How E-Typer Works" width="90%" />
-</p>
+- Native text inputs and textareas; selected content-editable elements.
+- Password and several non-text inputs are explicitly excluded.
+- Manifest V3; no build step or third-party runtime dependencies.
+- No extension-owned backend, analytics code or network request was found in the reviewed scripts.
 
-1. **Type your shortcut** (like `z@` or `o@`) in any login form, signup field, or rich-text editor.
-2. **Instant local expansion** detects the trigger before your cursor and swaps it out locally in milliseconds.
-3. **Works everywhere** — dispatches native `input` and `change` events so React, Vue, Angular, and Svelte forms recognize it immediately.
+## Installation
 
----
-
-## 🎨 Popup & Live Settings
-
-<p align="center">
-  <img src="assets/popup-preview.jpg" alt="E-Typer Dark-Mode Popup UI" width="85%" />
-</p>
-
-Configure everything directly from your browser toolbar without reloading open tabs:
-
-- **One-Click Toggle:** Enable or pause auto-expansion anytime.
-- **Custom Trigger & Email:** Pick any short trigger (e.g., `z@`, `o@`, `work@`) and pair it with your email address.
-- **Built-In Test Box:** Try out your shortcut right inside the popup before using it on the web.
-- **Live Sync:** Changes saved via `chrome.storage.sync` apply instantly across all open tabs.
-
----
-
-## 🚀 Key Features
-
-| Feature | Details |
-| :--- | :--- |
-| ⚡ **Instant Expansion** | Replaces your custom trigger the moment you finish typing it, keeping the cursor positioned right after your email. |
-| 🔒 **Privacy-First** | Requests only the `storage` permission. No analytics, no background network requests, and no external servers. |
-| 🌐 **Framework-Ready** | Uses `setRangeText` and synthetic `input`/`change` events for seamless compatibility with **React, Vue, Angular, Svelte**, native `<input>`/`<textarea>`, and `contentEditable` fields. |
-| 🛡️ **Smart Exclusions** | Automatically ignores sensitive or non-text inputs (`password`, `file`, `checkbox`, `radio`, `submit`, `color`, etc.). |
-| 🪶 **Lightweight MV3** | Built on Chrome Manifest V3 with minimal overhead and zero third-party dependencies. |
-
----
-
-## 📥 Installation (Free & Unpacked)
-
-1. Head to the [E-Typer Releases Page](https://github.com/ziadkarem00/e-typer/releases) and download **`e-typer.zip`**.
-2. Extract the `.zip` archive to a permanent folder on your computer.
-3. Open your Chromium browser's extensions page:
-   - **Brave:** `brave://extensions`
-   - **Chrome:** `chrome://extensions`
-   - **Edge:** `edge://extensions`
-4. Enable **Developer mode** (toggle in the top-right corner).
-5. Click **Load unpacked** (top-left) and select the extracted `e-typer` folder.
-6. Pin **E-Typer** to your toolbar, click the icon, and set your trigger & email address.
-
----
-
-## 🗂️ Project Structure
-
-```text
-e-typer/
-├── assets/
-│   ├── banner.jpg           # README hero banner
-│   ├── how-it-works.jpg     # 3-step expansion flow graphic
-│   └── popup-preview.jpg    # Extension popup UI showcase
-├── icons/
-│   ├── icon16.png
-│   ├── icon48.png
-│   └── icon128.png
-├── popup/
-│   ├── popup.html           # Settings & test-box UI
-│   ├── popup.css            # Dark-mode glassmorphic styling
-│   └── popup.js             # Validation & chrome.storage.sync logic
-├── content.js               # Input listener & universal text expander
-├── manifest.json            # Manifest V3 configuration
-└── README.md
+```bash
+git clone https://github.com/ziadkarem00/e-typer.git
 ```
 
----
+Alternatively download the repository ZIP from **Code → Download ZIP**, then extract it.
 
-## 🤝 Contributing
+1. Open `chrome://extensions`, `brave://extensions`, or `edge://extensions`.
+2. Enable Developer mode and select **Load unpacked**.
+3. Choose the folder containing `manifest.json`.
+4. Open E-Typer from the browser toolbar, **replace the current default address with your own**, choose a trigger, and save.
+5. Test on a regular webpage. Browser-protected pages, some input types, iframes or complex rich-text editors may not support expansion.
 
-Contributions, issues, and feature requests are welcome! Feel free to open an issue or pull request on the [issues page](https://github.com/ziadkarem00/e-typer/issues).
+## Privacy and permissions
 
----
+The extension requests `storage` and injects its content script on eligible pages matching `<all_urls>` so it can detect the trigger while typing. This is broad webpage access; only install an extension whose source you trust. The email, trigger and toggle are stored in **chrome.storage.sync**, which can sync with your browser account instead of remaining solely on one machine. The extension is intended for ordinary email entry, not storing passwords or secrets.
 
-## 📄 License
+## Structure
 
-Distributed under the **MIT License**. Made by [@ziadkarem00](https://github.com/ziadkarem00).
+```
+manifest.json       Extension metadata and content script registration
+content.js          Trigger detection, cursor handling and replacement
+popup/              Settings form, live test and sync-storage persistence
+icons/              Extension icon sizes
+assets/             Existing promotional illustrations
+docs/preview.jpg    Verified local popup screenshot (sample address)
+```
+
+## Verification and limitations
+
+JavaScript syntax checked. The popup expanded a fictional trigger to the sample email in a local browser test with simulated Chrome storage. The content script was separately exercised against native text inputs and textareas, with password input unchanged. Full behavior across every browser/editor combination was not tested.
+
+## Licensing
+
+Built by [Ziad Karem](https://github.com/ziadkarem00). This public repository has no explicit project license file yet. Confirm ownership and licensing before redistribution.
