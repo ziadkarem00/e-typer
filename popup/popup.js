@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const triggerGroup = triggerInput.closest('.field-group');
 
   let currentSettings = {
-    email: 'omar2343@gmail.com',
+    email: '',
     trigger: 'o@',
     enabled: true
   };
@@ -109,7 +109,7 @@ document.addEventListener('DOMContentLoaded', () => {
    * Handle Demo Input Live Expansion in Popup
    */
   demoInput.addEventListener('input', (e) => {
-    if (!enabledToggle.checked) return;
+    if (e.isComposing || !enabledToggle.checked) return;
 
     const typedVal = demoInput.value;
     const trigger = triggerInput.value.trim();
