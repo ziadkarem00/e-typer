@@ -6,6 +6,9 @@
 (function () {
   'use me strict';
 
+  // Ignore re-entrant input events dispatched by this extension.
+  let dispatchingFrameworkEvents = false;
+
   // State
   let config = {
     email: '',
@@ -153,6 +156,7 @@
    * Dispatch synthetic input & change events for modern JS web frameworks
    */
   function dispatchFrameworkEvents(element) {
+    dispatchingFrameworkEvents = true;
     try {
       // Event for input listeners
       const inputEvent = new Event('input', { bubbles: true, cancelable: true });
@@ -163,6 +167,8 @@
       element.dispatchEvent(changeEvent);
     } catch (e) {
       // Silently catch any event dispatch errors on custom host pages
+    } finally {
+      dispatchingFrameworkEvents = false;
     }
   }
 
@@ -170,6 +176,7 @@
    * Global event handler for input event
    */
   function onInputEvent(e) {
+    if (dispatchingFrameworkEvents || e.isComposing) return;
     if (!config.enabled || !config.trigger || !config.email) return;
 
     const target = e.target;

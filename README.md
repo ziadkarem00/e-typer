@@ -50,7 +50,7 @@ docs/preview.jpg    Verified local popup screenshot (sample address)
 
 ## Verification and limitations
 
-JavaScript syntax checked. The popup expanded a fictional trigger to the sample email in a local browser test with simulated Chrome storage. The content script was separately exercised against native text inputs and textareas, with password input unchanged. Full behavior across every browser/editor combination was not tested.
+JavaScript syntax checked. The popup expanded a fictional trigger to the sample email in a local browser test with simulated Chrome storage. The content script was separately exercised against native text inputs and textareas, with password input unchanged. A regression check in Chromium with simulated storage reproduced repeated expansion when the replacement itself ends with the trigger (`.com` → `user@example.com`). The current source guards its own synchronous input/change events and does not expand unfinished IME composing input. Text inputs, textareas, content-editable text, password exclusion, and the next non-composing input passed the regression check. The published v1.0.0 ZIP predates this fix; use the current source checkout for the correction. Full behavior across every browser/editor combination and end-to-end extension installation were not tested.
 
 ## Licensing
 
