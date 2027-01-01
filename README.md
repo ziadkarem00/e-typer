@@ -25,12 +25,12 @@ The content script replaces text immediately before the cursor and emits input/c
 git clone https://github.com/ziadkarem00/e-typer.git
 ```
 
-Alternatively download the repository ZIP from **Code → Download ZIP**, then extract it.
+For a ready-to-load package, download the ZIP from the [v1.0.1 release](https://github.com/ziadkarem00/e-typer/releases/tag/v1.0.1) and extract it. Alternatively, use the source checkout above or **Code → Download ZIP**.
 
 1. Open `chrome://extensions`, `brave://extensions`, or `edge://extensions`.
 2. Enable Developer mode and select **Load unpacked**.
 3. Choose the folder containing `manifest.json`.
-4. Open E-Typer from the browser toolbar, **replace the current default address with your own**, choose a trigger, and save.
+4. Open E-Typer from the browser toolbar, enter your own email address (blank on first use), choose a trigger, and save.
 5. Test on a regular webpage. Browser-protected pages, some input types, iframes or complex rich-text editors may not support expansion.
 
 ## Privacy and permissions
@@ -50,7 +50,7 @@ docs/preview.jpg    Verified local popup screenshot (sample address)
 
 ## Verification and limitations
 
-JavaScript syntax checked. The popup expanded a fictional trigger to the sample email in a local browser test with simulated Chrome storage. The content script was separately exercised against native text inputs and textareas, with password input unchanged. A regression check in Chromium with simulated storage reproduced repeated expansion when the replacement itself ends with the trigger (`.com` → `user@example.com`). The current source guards its own synchronous input/change events and does not expand unfinished IME composing input. Text inputs, textareas, content-editable text, password exclusion, and the next non-composing input passed the regression check. The published v1.0.0 ZIP predates this fix; use the current source checkout for the correction. Full behavior across every browser/editor combination and end-to-end extension installation were not tested.
+JavaScript syntax checked. The popup expanded a fictional trigger to the sample email in a local browser test with simulated Chrome storage. The content script was separately exercised against native text inputs and textareas, with password input unchanged. A regression check in Chromium with simulated storage reproduced repeated expansion when the replacement itself ends with the trigger (`.com` → `user@example.com`). The current source guards its own synchronous input/change events and does not expand unfinished IME composing input. Text inputs, textareas, content-editable text, password exclusion, and the next non-composing input passed the regression check. The [v1.0.1 release](https://github.com/ziadkarem00/e-typer/releases/tag/v1.0.1) includes these corrections and starts with no prefilled address. The [release implementation PR](https://github.com/ziadkarem00/e-typer/pull/4) reports unpacked-extension tests in a fresh Chromium profile covering settings persistence, matching suffixes, composing input, password fields, and rich text. The published ZIP SHA-256 is `279eca5ffc992ac741b2edfff1faa3e68e04558603029d3ede34ebb9d0877f38`. Full compatibility across every browser/editor combination is not guaranteed.
 
 ## Licensing
 
