@@ -4,7 +4,7 @@
  */
 
 (function () {
-  'use me strict';
+  'use strict';
 
   // Ignore re-entrant input events dispatched by this extension.
   let dispatchingFrameworkEvents = false;
@@ -119,6 +119,7 @@
     const textNode = range.startContainer;
 
     // Ensure we are inside a Text node
+    if (!range.collapsed || !target.contains(textNode)) return;
     if (textNode.nodeType !== Node.TEXT_NODE) return;
 
     const textContent = textNode.nodeValue || '';

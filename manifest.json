@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "E-Typer: Instant Email Expander",
   "short_name": "E-Typer",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Privacy-first extension that automatically expands custom trigger shortcuts (e.g., o@, z@) into your email address in any text field across the web.",
   "permissions": [
     "storage"
